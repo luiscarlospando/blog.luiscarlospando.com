@@ -697,17 +697,7 @@ function load_more_photos_callback()
 	Mastodon Integration
 \*------------------------------------*/
 
-// Function to save the Mastodon settings
-function save_mastodon_settings()
-{
-    if (!defined("MASTODON_ACCESS_TOKEN")) {
-        define(
-            "MASTODON_ACCESS_TOKEN",
-            "Dp7icijhm9zsnlYVoJAXVHHZiyb0xvVZoUcVHXCdMnY",
-        );
-    }
-}
-add_action("init", "save_mastodon_settings");
+// MASTODON_ACCESS_TOKEN is defined in wp-config.php, never in this repo
 
 // Mastodon toot URL fetcher
 function get_mastodon_toot_url(
@@ -715,6 +705,11 @@ function get_mastodon_toot_url(
     $mastodon_instance = "https://social.lol",
     $mastodon_username = "mijo",
 ) {
+    // Without a token there's no way to search, so behave as if no toot was found
+    if (!defined("MASTODON_ACCESS_TOKEN")) {
+        return false;
+    }
+
     $mastodon_instance = rtrim($mastodon_instance, "/");
     $search_url = $mastodon_instance . "/api/v2/search";
     $search_query = "from:" . $mastodon_username . " " . $post_url;
