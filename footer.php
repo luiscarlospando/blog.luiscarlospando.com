@@ -365,9 +365,9 @@
         const dayjs = window.dayjs;
 
         // API endpoints
-        const likesEndpoint = "https://justcors.com/l_zoyat40jyqi/https://webmention.io/api/mentions.jf2?target=<?php the_permalink(); ?>&wm-property=like-of";
-        const boostsEndpoint = "https://justcors.com/l_zoyat40jyqi/https://webmention.io/api/mentions.jf2?target=<?php the_permalink(); ?>&wm-property=repost-of";
-        const repliesEndpoint = "https://justcors.com/l_zoyat40jyqi/https://webmention.io/api/mentions.jf2?target=<?php the_permalink(); ?>&wm-property=in-reply-to";
+        const likesEndpoint = "https://webmention.io/api/mentions.jf2?target=<?php the_permalink(); ?>&wm-property=like-of";
+        const boostsEndpoint = "https://webmention.io/api/mentions.jf2?target=<?php the_permalink(); ?>&wm-property=repost-of";
+        const repliesEndpoint = "https://webmention.io/api/mentions.jf2?target=<?php the_permalink(); ?>&wm-property=in-reply-to";
 
         // Decodificar entidades HTML (fix para emojis)
         // y marcar como UGC cualquier enlace que la persona haya incluido en su respuesta
@@ -383,9 +383,7 @@
 
         // Fetch and display likes
         function showLikes() {
-            fetch(likesEndpoint, {
-                method: "GET",
-                headers: {"Content-type": "application/json;charset=UTF-8"}})
+            fetch(likesEndpoint)
             .then(response => response.json())
             .then(data => {
                 if (data.children.length >= 1) {
@@ -416,9 +414,7 @@
 
         // Boosts
         function showBoosts() {
-            fetch(boostsEndpoint, {
-                method: "GET",
-                headers: {"Content-type": "application/json;charset=UTF-8"}})
+            fetch(boostsEndpoint)
             .then(response => response.json())
             .then(data => {
                 if (data.children.length >= 1) {
@@ -482,10 +478,7 @@
 
         // Replies
         function showReplies() {
-            fetch(repliesEndpoint, {
-                method: "GET",
-                headers: {"Content-type": "application/json;charset=UTF-8"}
-            })
+            fetch(repliesEndpoint)
             .then(response => response.json())
             .then(data => {
                 if (data?.children && data.children.length >= 1) {
