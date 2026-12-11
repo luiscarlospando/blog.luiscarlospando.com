@@ -657,6 +657,40 @@ function sort_photos_category_by_date($query)
 }
 add_action("pre_get_posts", "sort_photos_category_by_date");
 
+// Photos now live on the main site: send the old archive, feed and posts there
+function redirect_moved_photos()
+{
+    $path = wp_parse_url($_SERVER["REQUEST_URI"] ?? "", PHP_URL_PATH);
+    $path = trim(rawurldecode((string) $path), "/");
+
+    // Cheap exit: this runs on every request
+    if ($path !== "photos" && strpos($path, "photos/") !== 0) {
+        return;
+    }
+
+    $photos_url = "https://luiscarlospando.com/photos/";
+
+    // "?v=2" avoids a redirect loop in browsers that still have cached the old
+    // permanent redirect from luiscarlospando.com/photos/ to this archive.
+    if (preg_match("#^photos(/page/\d+)?$#", $path)) {
+        wp_redirect($photos_url . "?v=2", 302);
+        exit();
+    }
+
+    if (preg_match("#^photos/(feed|rss|rss2|atom)(/|$)#", $path)) {
+        wp_redirect($photos_url . "feed.xml", 301);
+        exit();
+    }
+
+    $moved = require __DIR__ . "/photo-redirects.php";
+    if (isset($moved[$path])) {
+        wp_redirect($photos_url . $moved[$path] . "/", 301);
+        exit();
+    }
+}
+// Before WordPress' own redirect_canonical (priority 10)
+add_action("template_redirect", "redirect_moved_photos", 1);
+
 // Photos Ajax handler
 add_action("wp_ajax_load_more_photos", "load_more_photos_callback");
 add_action("wp_ajax_nopriv_load_more_photos", "load_more_photos_callback");

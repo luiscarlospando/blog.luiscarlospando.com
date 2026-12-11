@@ -85,7 +85,7 @@
     ); ?> - Posts" href="<?php echo site_url(); ?>/rss/" />
     <link rel="alternate" type="application/rss+xml" title="<?php bloginfo(
         "name",
-    ); ?> - Fotos" href="<?php echo site_url(); ?>/photos/rss/" />
+    ); ?> - Fotos" href="https://luiscarlospando.com/photos/feed.xml" />
     <link rel="alternate" type="application/rss+xml" title="<?php bloginfo(
         "name",
     ); ?> - Links" href="https://bg.raindrop.io/rss/public/50598757" />
